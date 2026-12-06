@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="receipt-mascot" viewBox="0 0 200 240" role="img" aria-label="小二正在整理经营小票">
+            <defs>
+              <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".7" stop-color="#f5faff"/><stop offset="1" stop-color="#dce9f7"/></linearGradient>
+              <linearGradient id="apron" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ca5f0"/><stop offset="1" stop-color="#2e65ba"/></linearGradient>
+              <linearGradient id="curl" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#87aadc"/><stop offset="1" stop-color="#cbddf7"/></linearGradient>
+              <clipPath id="apron-fit"><use href="#receipt-body"/></clipPath>
+            </defs>
+            <path d="M37 87c-7-31 19-60 57-60 44 0 77 30 72 62-3 18-18 25-14 49 6 31-17 57-51 57-45 0-82-28-76-57 4-22 24-27 12-51" fill="#b9d2f4" opacity=".55"/>
+            <ellipse cx="105" cy="220" rx="59" ry="8" fill="#486c9f" opacity=".13"/>
+            <g stroke="#5b718e" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M79 191l-6 25c2 6 20 5 24 0l3-24M119 192l3 24c5 6 20 5 22 1l-8-27" fill="#3b5272"/>
+              <path d="M151 47c15-6 27 9 22 29l-29-3" fill="url(#curl)"/>
+              <path id="receipt-body" d="M63 73c-3-24 8-42 29-40l58 7c10 1 17 5 20 12-13-1-18 8-19 20l-13 130-14-8-10 10-13-10-12 8-12-11-13 8-11-10z" fill="url(#paper)"/>
+            </g>
+            <path d="M79 53l53 7M77 63l37 5M75 73l47 6" stroke="#a8b6c9" stroke-width="3" stroke-linecap="round"/>
+            <path d="M132 71l8 1m-8 6 6 1" stroke="#a8b6c9" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#303d50"><ellipse cx="82" cy="108" rx="4.5" ry="8" transform="rotate(6 82 108)"/><ellipse cx="122" cy="111" rx="4.5" ry="8" transform="rotate(6 122 111)"/></g>
+            <path d="M77 91q7-5 13 1m27 3q7-5 12 0M94 121q8 9 17 0" fill="none" stroke="#303d50" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="71" cy="121" rx="6" ry="3.5" fill="#efae84" opacity=".6"/><ellipse cx="130" cy="125" rx="6" ry="3.5" fill="#efae84" opacity=".6"/>
+            <g clip-path="url(#apron-fit)">
+              <path d="M54 136Q95 150 146 143L142 185Q99 198 50 184Z" fill="url(#apron)" stroke="#396eb8" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M64 130l11 15m57-8-6 13" stroke="#4780cf" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="75" cy="148" r="3" fill="#9cbfef"/><circle cx="127" cy="154" r="3" fill="#9cbfef"/>
+              <path d="M84 160l30 3-1 12c-9 8-22 6-29-1z" fill="none" stroke="#b8d1f4" stroke-width="2.7"/>
+            </g>
+            <g class="mascot-pose active" data-pose="0" stroke="#597492" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(-16 35 108)"><path d="M20 83h30v49l-5-3-5 3-5-3-5 3-5-3-5 3z" fill="#fff"/><path d="M26 93h18M26 100h13M26 107h17M26 114h9" stroke="#afc1d7" stroke-width="2.5"/></g>
+              <path d="M62 139c-14 4-26-2-28-13-2-7 7-12 12-7 3 3 0 7-2 8l18 0" fill="url(#paper)"/>
+              <g transform="rotate(-12 117 163)"><path d="M103 139h30v43l-5-3-5 3-5-3-5 3-5-3-5 3z" fill="#dfeafb"/><path d="M111 146h31v43l-5-3-5 3-5-3-5 3-6-3-5 3z" fill="#fff"/><path d="M117 154h19M117 161h13M117 168h17" stroke="#aebfd5" stroke-width="2.4"/></g>
+              <path d="M143 141c19 7 18 19 5 25-10 5-19 2-17-4 1-4 7-3 12-7l-7-3" fill="url(#paper)"/>
+              <path d="M15 191h34v11H15zM19 180h34v11H19z" fill="#f5faff"/><path d="M19 196h26M23 185h26" stroke="#b3c5dd" stroke-width="2"/>
+              <path d="M26 69l-4-8M38 66l1-9M48 72l7-6" stroke="#6e9bd9" stroke-width="3.5"/>
+            </g>
+            <g class="mascot-pose" data-pose="1" stroke="#597492" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(6 167 148)"><rect x="145" y="110" width="45" height="73" rx="6" fill="#fff"/><path d="M153 168h28M153 174h19" stroke="#b6c8df" stroke-width="2"/><path d="M154 153v8M164 145v16M174 136v25" stroke="#6b9de2" stroke-width="6"/><path d="M163 117l8 13h-16z" fill="#ffc866" stroke="#df9d32" stroke-width="1.5"/><path d="M163 122v3m0 2v.3" stroke="#fff" stroke-width="1.6"/></g>
+              <path d="M143 142c13-6 17-4 19 1 2 6-6 10-16 11" fill="url(#paper)"/>
+              <path d="M66 129l-23 29" stroke="#304f78" stroke-width="10"/><path d="M66 129l-23 29" stroke="#6d9bd7" stroke-width="5"/>
+              <path d="M63 149c-11 8-21 7-23 0-2-6 6-12 11-9 4 3 2 7 0 8l11-7" fill="url(#paper)"/>
+              <circle cx="79" cy="108" r="24" fill="#a9d8ff" fill-opacity=".28" stroke-width="4"/><circle cx="79" cy="108" r="20" fill="none" stroke="#95b9e9" stroke-width="2"/>
+              <path d="M63 99q3-7 10-9" fill="none" stroke="#fff" stroke-width="4"/>
+              <path d="M160 87l4-8M173 93l8-4" stroke="#efb13e" stroke-width="3.5"/>
+            </g>
+            <g class="mascot-pose" data-pose="2" stroke="#597492" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M143 144c15 5 26-4 25-20l-10-1c0 8-5 10-15 10" fill="url(#paper)"/>
+              <g transform="rotate(-5 167 95)"><rect x="140" y="64" width="55" height="61" rx="6" fill="#fff"/><path d="M148 116h38" stroke="#b6c8df" stroke-width="2"/><path d="M151 105v-9M163 105V88M175 105V81" stroke="#719fe0" stroke-width="7"/><path d="M149 88l12-9 10 2 14-12m-7 0h7v7" fill="none" stroke="#e5ab46" stroke-width="2.5"/></g>
+              <path d="M61 144c-10 7-23 7-25-1l-2-12c-1-5 6-8 9-3l2 3 1-14c0-7 9-7 9 0v13l7 2c7 2 4 11-5 13" fill="url(#paper)"/>
+              <path d="M95 120q8 4 17 0l-2 7q-6 10-13 0z" fill="#e7a785" stroke="#996853" stroke-width="1.7"/>
+              <path d="M164 45c-10-12 9-22 14-10 3 7-4 10-5 16h-7z" fill="#ffd780" stroke="#d7a04a" stroke-width="2"/><path d="M166 52h7m-6 4h5" stroke="#6e9bd9" stroke-width="2.5"/>
+              <path d="M154 27l-4-5M171 20v-6M185 28l5-4M26 134l-6-4M29 145l-8 1" stroke="#efb13e" stroke-width="3"/>
+            </g>
+          </svg>

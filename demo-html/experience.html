@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>经验库 · 店小二</title>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --numbers: system-ui, sans-serif;
+  --h1: 700 28px/28px var(--font);
+  --h2: 700 20px/20px var(--font);
+  --body: 400 16px/24px var(--font);
+  --small: 400 14px/21px var(--font);
+  --caption: 300 12px/18px var(--font);
+  --ink: #172c48;
+  --soft-ink: #4c6380;
+  --blue: #1c58c1;
+  --white: #fff;
+  --mist: #eef4fd;
+  --line: #dce7f5;
+  --tint: #e4efff;
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --tap: 48px;
+  --edge: 24px;
+  --radius: 16px;
+  --width: 390px;
+  --height: 844px;
+  color-scheme: light;
+  font: var(--body);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  background: #e3ecf9;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font: var(--h1); }
+h2 { font: var(--h2); }
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  flex: none;
+}
+.icon-defs { position: absolute; overflow: hidden; }
+.phone {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--width));
+  height: min(100dvh, var(--height));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: linear-gradient(160deg, #e9f2fe 0, #f1f6fe 260px, #f3f7fd 100%);
+}
+.top {
+  z-index: 1;
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s2) var(--edge) var(--s2);
+}
+.topline { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); }
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--blue);
+}
+.icon-button:hover { background: var(--tint); }
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--tap);
+  align-items: center;
+  gap: var(--s1);
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  height: var(--tap);
+  padding-inline: var(--s2) var(--s1);
+  border: 0;
+  border-radius: 12px;
+  background: var(--white);
+  color: #7189a5;
+}
+.search:focus-within { box-shadow: inset 0 0 0 1px #acc2e3; }
+.search .icon { width: 18px; height: 18px; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: var(--small);
+}
+.search input::-webkit-search-cancel-button { appearance: none; }
+.search input::placeholder { color: #5a718d; }
+.search .icon-button { width: 32px; height: 32px; }
+.topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--s1);
+  min-width: 0;
+}
+.pill {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 var(--s1);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--soft-ink);
+  font: var(--small);
+  white-space: nowrap;
+}
+.topics .pill {
+  padding: 0;
+}
+.pill:hover { color: var(--blue); }
+.topics .pill[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  font-weight: 700;
+}
+.filter-trigger {
+  position: relative;
+  width: var(--tap);
+  height: var(--tap);
+  color: #365374;
+}
+.filter-trigger .icon { width: 24px; height: 24px; stroke-width: 2; }
+.filter-trigger[data-active="true"] { color: var(--blue); }
+.filter-trigger[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  top: 5px;
+  right: 5px;
+}
+.applied { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: calc(-1 * var(--s1)); }
+.applied button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1);
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--blue);
+  font: var(--caption);
+  font-weight: 400;
+}
+.feed {
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  padding: 0 var(--edge) 80px;
+}
+.feed::-webkit-scrollbar { display: none; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); }
+.column { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.post {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: border-color .2s ease;
+}
+.post:hover { border-color: #aec5e7; }
+.post-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+}
+.post-open:focus-visible { position: relative; z-index: 1; outline-offset: -3px; border-radius: var(--radius); }
+.post img { display: block; width: 100%; height: var(--cover-height, 120px); object-fit: cover; object-position: center 48%; background: #deebf8; }
+.post-copy { display: grid; gap: var(--s1); padding: var(--s1) var(--s1) 0; }
+.post-kicker { color: var(--blue); font: var(--caption); font-weight: 400; }
+.post h2 { font: 700 14px/21px var(--font); overflow-wrap: anywhere; }
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 var(--s1);
+  color: var(--soft-ink);
+  font: var(--caption);
+}
+.author { display: flex; align-items: center; gap: var(--s1); min-width: 0; }
+.author span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--avatar-tint, #e9eff8);
+  color: #314963;
+  font: 400 12px/12px var(--font);
+}
+.like {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 12px/18px var(--numbers);
+}
+.like .icon { width: 14px; height: 14px; }
+.like[aria-pressed="true"] { color: var(--blue); }
+.like[aria-pressed="true"] .icon { fill: currentColor; }
+.empty { margin-top: 48px; color: var(--soft-ink); text-align: center; font: var(--small); }
+.share {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(64px + env(safe-area-inset-bottom) + var(--s2));
+  right: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  padding: 0 var(--s2);
+  border-radius: 16px;
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 0 8px 24px #164ca23d;
+  font: 700 14px/14px var(--font);
+}
+.nav {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s1);
+  min-height: 64px;
+  padding: var(--s1) var(--edge) max(var(--s1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #f5f9ffff;
+}
+.nav-item {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  color: var(--soft-ink);
+  font: var(--caption);
+}
+.nav-item[aria-current="page"] { color: var(--blue); font-weight: 700; }
+dialog {
+  position: fixed;
+  inset: auto 0 max(0px, 100dvh - var(--height)) 0;
+  width: min(100%, var(--width));
+  max-width: none;
+  max-height: min(80dvh, 672px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--white);
+  color: var(--ink);
+}
+dialog::backdrop { background: #1e3a605e; }
+.sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1);
+  padding: var(--s1) var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+.sheet-head .icon-button { margin-right: -8px; }
+.sheet-body { display: grid; gap: var(--s3); padding: var(--s2) var(--edge) var(--s3); }
+.sheet-actions { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s1); }
+.primary, .secondary {
+  min-height: var(--tap);
+  padding: 0 var(--s2);
+  border-radius: 12px;
+  font: 700 14px/14px var(--font);
+}
+.primary { color: var(--white); background: var(--blue); }
+.secondary { color: var(--blue); background: var(--tint); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: var(--s1); padding: 0; font: 700 16px/16px var(--font); }
+.choices { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.choices label { position: relative; }
+.choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.choices span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 var(--s2);
+  border-radius: 12px;
+  background: var(--mist);
+  color: var(--soft-ink);
+  font: var(--small);
+  cursor: pointer;
+}
+.choices input:checked + span { color: var(--blue); background: var(--tint); font-weight: 700; }
+.choices input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.phone[data-view="detail"] {
+  grid-template-rows: minmax(0, 1fr);
+  background: var(--white);
+}
+.phone[data-view="detail"] > :is(.top, .feed, .share, .nav, .toast) { display: none; }
+.detail-page {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.detail-header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 64px;
+  padding: var(--s1) var(--edge);
+  background: var(--white);
+}
+.detail-back {
+  flex: none;
+  width: 32px;
+  height: var(--tap);
+  margin-left: calc(-1 * var(--s1));
+  color: var(--soft-ink);
+}
+.detail-author {
+  min-width: 0;
+  font: 700 16px/24px var(--font);
+  overflow-wrap: anywhere;
+}
+.detail-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 48%;
+  background: var(--mist);
+}
+.detail-copy {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3) var(--edge) max(var(--s3), env(safe-area-inset-bottom));
+}
+.detail-copy h1 { font: 700 20px/30px var(--font); }
+.detail-copy h1:focus { outline: none; }
+.detail-body { display: grid; gap: var(--s2); }
+.detail-body p { color: var(--soft-ink); font: var(--small); overflow-wrap: anywhere; white-space: pre-line; }
+.detail-body strong { font-weight: 700; color: var(--ink); }
+.detail-date, .detail-note { color: var(--soft-ink); font: var(--caption); }
+.detail-date { font-variant-numeric: tabular-nums; }
+.detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.detail-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  padding: 0 var(--s1);
+  border: 1px solid #cddced;
+  border-radius: 8px;
+  background: #f6f9fd;
+  color: var(--ink);
+  font: var(--small);
+}
+.detail-action .icon { width: 16px; height: 16px; }
+.detail-action[aria-pressed="true"] { color: var(--blue); border-color: #aec5e7; background: var(--tint); }
+.form-field { display: grid; gap: var(--s1); font: var(--small); }
+.form-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s1);
+  border: 1px solid #cddced;
+  border-radius: 8px;
+  background: var(--white);
+}
+.form-field textarea { min-height: 112px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); }
+.form-error { color: #a02523; font: var(--small); }
+.toast {
+  position: absolute;
+  z-index: 4;
+  bottom: 128px;
+  left: 50%;
+  max-width: calc(100% - 2 * var(--edge));
+  transform: translateX(-50%);
+  padding: var(--s1) var(--s2);
+  border-radius: 8px;
+  color: var(--white);
+  background: #253c5d;
+  font: var(--small);
+  text-align: center;
+}
+@media (max-width: 375px) { :root { --edge: 16px; } }
+@media (min-width: 402px) and (max-width: 429px) {
+  :root { --width: 100vw; --edge: 18px; --radius: 18px; }
+}
+@media (min-width: 438px) and (min-height: 892px) {
+  .phone { margin-top: calc((100dvh - var(--height)) / 2); border-radius: 24px; box-shadow: 0 16px 64px #1b477a22; }
+  dialog { bottom: calc((100dvh - var(--height)) / 2); border-radius: 24px 24px 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<link rel="stylesheet" href="pages.css"><script src="assets/icons.js" defer></script><script src="demo-nav.js" defer></script><link rel="stylesheet" href="cloud.css"><script src="cloud.js" defer></script></head>
+<body>
+<svg class="icon-defs" width="0" height="0" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4.4 4.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M6 12h12M8 17h8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 16h14l-1.4-2.4a5.7 5.7 0 0 1-.7-2.8V9a4.9 4.9 0 0 0-9.8 0v1.8a5.7 5.7 0 0 1-.7 2.8L5 16Zm5 3a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 5 13a4.4 4.4 0 0 1 6.2-6.2l.8.8.8-.8A4.4 4.4 0 0 1 19 13Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7 18l-4 3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4m4 4V8m4 8v-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.8"/><path d="M4.5 21v-2.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21Z"/></symbol>
+</svg>
+
+<div class="phone" id="phone">
+  <header class="top">
+    <div class="topline">
+      <h1>经验库</h1>
+      <button id="messages-open" class="icon-button" type="button" aria-label="消息" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    </div>
+    <div class="search-row">
+      <div class="search" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="query" type="search" autocomplete="off" aria-label="搜索经营经验" placeholder="搜索经营问题或经验">
+        <button id="clear-search" class="icon-button" type="button" aria-label="清除搜索" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <button id="filter-open" class="icon-button filter-trigger" type="button" aria-label="筛选与排序" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg></button>
+    </div>
+    <div id="topics" class="topics" role="group" aria-label="经营主题">
+      <button class="pill" type="button" data-topic="全部" aria-pressed="true">全部</button>
+      <button class="pill" type="button" data-topic="引流" aria-pressed="false">引流</button>
+      <button class="pill" type="button" data-topic="定价" aria-pressed="false">定价</button>
+      <button class="pill" type="button" data-topic="复购" aria-pressed="false">复购</button>
+      <button class="pill" type="button" data-topic="日常运营" aria-pressed="false">日常运营</button>
+      <button class="pill" type="button" data-topic="其他" aria-pressed="false">其他</button>
+    </div>
+    <div id="applied" class="applied" aria-label="已选筛选" hidden></div>
+  </header>
+
+  <section id="mine-head" hidden>
+    <article class="mine-profile">
+      <div class="mine-profile-top">
+        <button type="button" class="mine-avatar" id="mine-avatar" aria-label="更换头像"></button>
+        <div class="mine-profile-copy"><h2 id="mine-name"></h2><p id="mine-signature"></p></div>
+        <button type="button" class="profile-edit" id="edit-profile" aria-label="编辑资料"></button>
+      </div>
+      <div class="mine-stats"><div id="received-likes"><b>0</b><span>获赞</span></div><div id="received-saves"><b>0</b><span>被收藏</span></div></div>
+    </article>
+    <div class="mine-tabs" aria-label="我的经验">
+      <button type="button" data-mine="0">经验帖</button><button type="button" data-mine="1">收藏</button><button type="button" data-mine="2">赞过</button>
+    </div>
+    <label class="mine-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="mine-query" type="search" autocomplete="off"></label>
+  </section>
+
+  <main id="feed" class="feed" aria-label="经营经验">
+    <div id="cards" class="cards">
+      <div class="column" id="column-left"></div>
+      <div class="column" id="column-right"></div>
+    </div>
+    <div id="mine-empty" class="mine-empty" hidden><i></i><strong></strong><p></p></div>
+    <p class="empty" id="empty" role="status" hidden>没有找到相关经验，试试其他关键词或筛选条件。</p>
+  </main>
+
+  <button id="share-open" class="share" type="button" aria-haspopup="dialog" aria-label="分享经验"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+
+  <footer class="nav" aria-label="店小二应用栏目">
+    <span class="nav-item"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>店小二</span>
+    <span class="nav-item"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>数据</span>
+    <span class="nav-item" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>经验库</span>
+    <span class="nav-item"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>我的</span>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <main id="messages-page" hidden>
+    <header class="detail-header">
+      <button id="messages-back" class="icon-button detail-back" type="button" aria-label="返回经验库"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>消息中心</h1>
+    </header>
+    <div class="mine-empty"><i></i><strong>暂无消息</strong><p>暂时没有新消息</p></div>
+  </main>
+  <main id="detail-page" class="detail-page" aria-labelledby="detail-title" hidden>
+    <header class="detail-header">
+      <button id="detail-back" class="icon-button detail-back" type="button" aria-label="返回经验库"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <p id="detail-author" class="detail-author"></p>
+    </header>
+    <div id="detail-content"></div>
+  </main>
+</div>
+
+<dialog id="profile-sheet" aria-labelledby="profile-heading">
+  <div class="sheet-head"><h2 id="profile-heading">编辑资料</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+  <form id="profile-edit-form" class="form">
+    <label class="form-field">昵称<input name="name" required maxlength="24"></label>
+    <label class="form-field">简介<textarea name="signature" maxlength="80"></textarea></label>
+    <button type="submit" class="primary">保存</button>
+  </form>
+</dialog>
+<dialog id="avatar-sheet" aria-labelledby="avatar-heading">
+  <div class="sheet-head"><h2 id="avatar-heading">更换头像</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+  <div class="avatar-options">
+    <label>从相册选择<input type="file" accept="image/*"></label>
+    <label>拍照<input type="file" accept="image/*" capture="user"></label>
+  </div>
+</dialog>
+<dialog id="filter-sheet" aria-labelledby="filter-title">
+  <div class="sheet-head">
+    <h2 id="filter-title">筛选与排序</h2>
+    <button class="icon-button" type="button" data-close aria-label="关闭筛选"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <form id="filters" class="sheet-body">
+    <fieldset><legend>行业</legend><div class="choices" id="industry-choices"></div></fieldset>
+    <fieldset><legend>经营场景</legend><div class="choices" id="channel-choices"></div></fieldset>
+    <fieldset><legend>排序</legend><div class="choices" id="sort-choices"></div></fieldset>
+    <div class="sheet-actions">
+      <button id="reset-filters" class="secondary" type="button">重置</button>
+      <button class="primary" type="submit">应用筛选</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="share-sheet" aria-labelledby="share-title">
+  <div class="sheet-head">
+    <h2 id="share-title">分享经验</h2>
+    <button class="icon-button" type="button" data-close aria-label="关闭分享"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <form id="share-form" class="sheet-body">
+    <label class="form-field">标题<input name="title" maxlength="50" placeholder="写下你在店里试过的一个做法" required></label>
+    <div class="form-row">
+      <label class="form-field">行业<select name="industry"><option>餐饮</option><option>零售</option><option>服饰</option><option>线上电商</option><option>生活服务</option><option>其他</option></select></label>
+      <label class="form-field">经营场景<select name="channel"><option>到店</option><option>线上</option></select></label>
+    </div>
+    <label class="form-field">主题<select name="topic"><option>引流</option><option>定价</option><option>复购</option><option>日常运营</option><option>其他</option></select></label>
+    <label class="form-field">你的经验<textarea name="body" maxlength="4200" placeholder="当时遇到了什么问题？你怎么做的？" required></textarea></label>
+    <p id="share-error" class="form-error" role="alert" hidden>请填写标题和经验。</p>
+    <div class="form-field cover-field">
+      <span>封面图片（选填）</span>
+      <input id="share-cover-file" class="cover-input" name="photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="添加封面图片">
+      <button class="cover-pick" id="share-cover-pick" type="button">添加图片</button>
+      <div class="cover-selected" id="share-cover-selected" hidden><span aria-live="polite"></span><button type="button" aria-label="移除已选封面">×</button></div>
+    </div>
+    <label id="remove-cover" hidden><input name="remove-cover" type="checkbox"> 移除原封面图片</label>
+    <button type="submit" class="primary">预览经验</button>
+  </form>
+</dialog>
+
+<dialog id="preview-sheet" aria-labelledby="preview-title">
+  <div class="sheet-head"><h2 id="preview-title">预览经验</h2><button type="button" class="icon-button" data-close aria-label="关闭">×</button></div>
+  <div class="sheet-body preview-body">
+    <button type="button" id="preview-back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>返回编辑</button>
+    <div id="preview-content"></div>
+    <p id="publish-error" role="alert" hidden></p>
+    <button type="button" id="publish-experience" class="primary">确认发布</button>
+  </div>
+</dialog>
+
+
+<script src="assets/posts.js"></script>
+<script>
+const samples = DEMO_POSTS.map(post => ({...post, day: Date.parse(post.published)}));
+const $ = (id) => document.getElementById(id);
+const defaults = { industry: '全部行业', channel: '全部场景', sort: '推荐' };
+const options = {
+  industry: ['全部行业', '餐饮', '零售', '生活服务', '其他'],
+  channel: ['全部场景', '到店', '线上'],
+  sort: ['推荐', '最新'],
+};
+const state = { ...defaults, topic: '全部', query: '' };
+let sharedPosts = [];
+let liked = new Set();
+let saved = new Set();
+let toastTimer;
+let activePostId = null;
+let feedScroll = 0;
+let returnLink;
+
+try {
+  sharedPosts = JSON.parse(localStorage.getItem('dianxiaoer-experience-posts') || '[]');
+  liked = new Set(JSON.parse(localStorage.getItem('dianxiaoer-experience-likes') || '[]'));
+  saved = new Set(JSON.parse(localStorage.getItem('dianxiaoer-experience-saved') || '[]'));
+} catch {
+  sharedPosts = [];
+}
+
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+function create(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  svg.classList.add('icon');
+  svg.setAttribute('aria-hidden', 'true');
+  use.setAttribute('href', '#i-' + name);
+  svg.append(use);
+  return svg;
+}
+function openSheet(id) {
+  openAppDialog($(id));
+}
+function postImage(post) {
+  const img = create('img');
+  img.src = post.photo;
+  img.alt = post.alt;
+  img.decoding = 'async';
+  return img;
+}
+function buildAuthor(post) {
+  const author = create('span', 'author');
+  const avatar = create('span', 'avatar', post.avatar || [...post.author][0]);
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.style.setProperty('--avatar-tint', post.color);
+  author.append(avatar, create('span', '', post.author));
+  return author;
+}
+function buildLike(post, showLabel = false) {
+  const button = create('button', showLabel ? 'like detail-action' : 'like');
+  button.type = 'button';
+  button.dataset.like = post.id;
+  if (showLabel) button.dataset.labelled = 'true';
+  button.append(icon('heart'), create('span'));
+  reflectLike(button, post);
+  button.addEventListener('click', () => {
+    if (liked.has(post.id)) liked.delete(post.id);
+    else liked.add(post.id);
+    save('dianxiaoer-experience-likes', [...liked]);
+    for (const candidate of document.querySelectorAll('button[data-like]')) {
+      if (candidate.dataset.like === post.id) reflectLike(candidate, post);
+    }
+  });
+  return button;
+}
+function reflectLike(button, post) {
+  const active = liked.has(post.id);
+  button.setAttribute('aria-pressed', String(active));
+  button.setAttribute('aria-label', (active ? '取消点赞 ' : '点赞 ') + post.title);
+  const count = post.likes + Number(active);
+  button.lastElementChild.textContent = button.dataset.labelled ? (active ? '已点赞 ' : '点赞 ') + count : count;
+}
+function postMeta(post) {
+  const meta = create('div', 'post-meta');
+  meta.append(buildAuthor(post), buildLike(post));
+  return meta;
+}
+function buildSave(post) {
+  const button = create('button', 'detail-action');
+  button.type = 'button';
+  const reflect = () => {
+    const active = saved.has(post.id);
+    button.textContent = active ? '已收藏' : '收藏';
+    button.setAttribute('aria-pressed', String(active));
+  };
+  reflect();
+  button.addEventListener('click', () => {
+    if (saved.has(post.id)) saved.delete(post.id);
+    else saved.add(post.id);
+    save('dianxiaoer-experience-saved', [...saved]);
+    reflect();
+  });
+  return button;
+}
+function renderPost(post) {
+  const content = $('detail-content');
+  $('detail-author').textContent = post.author;
+  const copy = create('article', 'detail-copy');
+  const heading = create('h1', '', post.title);
+  heading.id = 'detail-title';
+  heading.tabIndex = -1;
+
+  const body = create('div', 'detail-body');
+  const labels = post.body.length === 1 ? ['实际做法'] : ['经营背景', '实际做法', '实施反馈'];
+  body.append(...post.body.map((paragraph, index) => {
+    const line = create('p');
+    if (post.body.length > 1) line.append(create('strong', '', labels[index] + '：'));
+    line.append(paragraph);
+    return line;
+  }));
+
+  const date = post.published || new Date(post.day).toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+  const metadata = create('p', 'detail-date');
+  const time = create('time', '', date);
+  time.dateTime = date;
+  metadata.append(time, ' · ' + [post.industry, post.channel, post.topic].join(' · '));
+  const actions = create('div', 'detail-actions');
+  actions.append(buildLike(post, true), buildSave(post));
+  copy.append(heading, body, metadata, create('p', 'detail-note', '经营经验仅供参考，请结合自己的店铺情况判断。'), actions);
+
+  content.replaceChildren();
+  if (post.photo) {
+    const cover = postImage(post);
+    cover.className = 'detail-cover';
+    content.append(cover);
+  } else {
+    content.append(create('div', 'detail-cover detail-text-cover', post.title));
+  }
+  if (sharedPosts.some(item => item.id === post.id)) {
+    const edit = create('button', 'edit-experience', '编辑');
+    edit.onclick = () => openPostForm(post);
+    content.prepend(edit);
+  }
+  content.append(copy);
+  return heading;
+}
+const mineTitles = ['经验帖', '收藏', '赞过'];
+const mineQueries = ['搜索我的经验帖', '搜索收藏的经验', '搜索赞过的经验'];
+let mineTab = 0;
+let profile = {name:'林老板', signature:'认真经营，慢慢积累。'};
+try { Object.assign(profile, JSON.parse(localStorage.getItem('dianxiaoer-contest-profile') || '{}')); } catch {}
+
+function refreshProfile() {
+  const avatar = $('mine-avatar');
+  avatar.replaceChildren();
+  if (profile.photo) {
+    const img = create('img');
+    img.src = profile.photo;
+    img.alt = '';
+    avatar.append(img);
+  } else {
+    avatar.textContent = [...profile.name][0];
+  }
+  $('mine-name').textContent = profile.name;
+  $('mine-signature').textContent = profile.signature;
+}
+function setProfileNav(mine) {
+  document.querySelectorAll('.nav-item').forEach((tab, index) => {
+    if (index === (mine ? 3 : 2)) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+}
+
+function renderRoute() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('experience');
+  const post = [...sharedPosts, ...samples].find((candidate) => candidate.id === id);
+  const mine = location.hash === '#mine';
+  const messages = location.hash === '#messages';
+  const frame = $('phone');
+  const lastView = frame.dataset.view;
+  $('mine-head').hidden = !mine;
+  $('messages-page').hidden = !messages;
+  setProfileNav(mine || Boolean(post && history.state?.fromMine));
+  if (messages) {
+    frame.dataset.view = 'messages';
+    document.title = '消息中心 · 店小二';
+    return;
+  }
+  if (!post && activePostId === null && lastView === (mine ? 'mine' : 'library')) return;
+
+  const page = $('detail-page');
+  if (post) {
+    if (!activePostId) feedScroll = $('feed').scrollTop;
+    activePostId = post.id;
+    const heading = renderPost(post);
+    $('phone').dataset.view = 'detail';
+    page.hidden = false;
+    page.scrollTop = 0;
+    document.title = post.title + ' · 经验库';
+    heading.focus({ preventScroll: true });
+  } else {
+    activePostId = null;
+    page.hidden = true;
+    frame.dataset.view = mine ? 'mine' : 'library';
+    render();
+    $('detail-content').replaceChildren();
+    $('feed').scrollTop = feedScroll;
+    document.title = (mine ? '我的' : '经验库') + ' · 店小二';
+    if (lastView === 'detail') {
+      const focusTarget = returnLink?.isConnected ? returnLink : $(mine ? 'mine-query' : 'query');
+      focusTarget.focus({ preventScroll: true });
+    }
+  }
+}
+function postCard(post) {
+  const article = create('article', 'post');
+  const link = create('a', 'post-open');
+  const copy = create('div', 'post-copy');
+  link.href = '#experience=' + encodeURIComponent(post.id);
+  link.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    returnLink = link;
+    history.pushState({ experienceFromFeed: true, fromMine: location.hash === '#mine' }, '', link.href);
+    renderRoute();
+  });
+  if (post.photo) {
+    article.style.setProperty('--cover-height', post.height + 'px');
+    link.append(postImage(post));
+  } else {
+    link.append(create('div', 'post-text-cover', post.title));
+  }
+  copy.append(create('h2', '', post.title));
+  link.append(copy);
+  article.append(link, postMeta(post));
+  return article;
+}
+
+function renderApplied() {
+  const applied = $('applied');
+  const values = Object.keys(defaults).filter((key) => state[key] !== defaults[key]);
+  applied.replaceChildren(...values.map((key) => {
+    const button = create('button', '', state[key]);
+    button.type = 'button';
+    button.setAttribute('aria-label', '清除' + state[key] + '筛选');
+    button.append(create('span', '', '×'));
+    button.addEventListener('click', () => {
+      state[key] = defaults[key];
+      render();
+      $('filter-open').focus();
+    });
+    return button;
+  }));
+  applied.hidden = !values.length;
+  $('filter-open').dataset.active = String(values.length > 0);
+}
+function render() {
+  const mine = location.hash === '#mine';
+  const all = [...sharedPosts, ...samples];
+  const sources = [sharedPosts, all.filter(post => saved.has(post.id)), all.filter(post => liked.has(post.id))];
+  const mineInput = $('mine-query');
+  const list = mine ? sources[mineTab].filter(post => [post.title, post.author, post.industry, post.channel, post.topic, ...post.body].join(' ').toLocaleLowerCase().includes(mineInput.value.trim().toLocaleLowerCase())) : all.filter((post) => {
+    const inTopic = state.topic === '全部' || post.topic === state.topic;
+    const inIndustry = state.industry === defaults.industry || post.industry === state.industry;
+    const inChannel = state.channel === defaults.channel || post.channel === state.channel;
+    const searchable = [post.title, post.type, post.industry, post.topic, post.channel, post.author, ...post.body].join(' ').toLocaleLowerCase();
+    return inTopic && inIndustry && inChannel && searchable.includes(state.query);
+  });
+  if (!mine && state.sort === '最新') list.sort((a, b) => b.day - a.day);
+  const left = [];
+  const right = [];
+  list.forEach((post, index) => (index % 2 === 0 ? left : right).push(postCard(post)));
+  $('column-left').replaceChildren(...left);
+  $('column-right').replaceChildren(...right);
+  $('empty').hidden = mine || list.length > 0;
+  $('cards').hidden = list.length === 0;
+  const empty = $('mine-empty');
+  empty.hidden = !mine || list.length > 0;
+  if (mine) {
+    refreshProfile();
+    mineInput.placeholder = mineQueries[mineTab];
+    mineInput.setAttribute('aria-label', mineQueries[mineTab]);
+    $('mine-head').querySelectorAll('[data-mine]').forEach((button, index) => {
+      button.textContent = mineTitles[index] + ' ' + sources[index].length;
+      button.setAttribute('aria-pressed', String(index === mineTab));
+    });
+    $('received-likes').querySelector('b').textContent = sharedPosts.reduce((count, post) => count + post.likes + Number(liked.has(post.id)), 0);
+    $('received-saves').querySelector('b').textContent = sharedPosts.filter(post => saved.has(post.id)).length;
+    empty.querySelector('strong').textContent = mineInput.value.trim() ? '没有搜索结果' : ['还没有分享经验', '暂无收藏', '暂无点赞'][mineTab];
+    empty.querySelector('p').textContent = ['记录一次经营中的尝试', '把有用的经营经验收藏在这里', '为有用的经营经验点个赞'][mineTab];
+    empty.querySelector('i').classList.toggle('saved', Boolean(mineTab));
+  }
+  renderApplied();
+}
+
+function setFilterInputs(values) {
+  for (const input of $('filters').querySelectorAll('input')) input.checked = values[input.name] === input.value;
+}
+for (const [field, values] of Object.entries(options)) {
+  for (const value of values) {
+    const label = create('label');
+    const input = create('input');
+    input.type = 'radio';
+    input.name = field;
+    input.value = value;
+    label.append(input, create('span', '', value));
+    $(field + '-choices').append(label);
+  }
+}
+$('filter-open').addEventListener('click', () => {
+  setFilterInputs(state);
+  openSheet('filter-sheet');
+});
+$('reset-filters').addEventListener('click', () => setFilterInputs(defaults));
+$('filters').addEventListener('submit', (event) => {
+  event.preventDefault();
+  for (const [key, value] of new FormData(event.currentTarget)) state[key] = value;
+  $('filter-sheet').close();
+  $('feed').scrollTop = 0;
+  render();
+});
+$('topics').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-topic]');
+  if (!button) return;
+  state.topic = button.dataset.topic;
+  for (const pill of $('topics').querySelectorAll('button')) pill.setAttribute('aria-pressed', String(pill === button));
+  $('feed').scrollTop = 0;
+  render();
+});
+$('query').addEventListener('input', (event) => {
+  state.query = event.target.value.trim().toLocaleLowerCase();
+  $('clear-search').hidden = !event.target.value;
+  $('feed').scrollTop = 0;
+  render();
+});
+$('clear-search').addEventListener('click', () => {
+  $('query').value = '';
+  $('query').dispatchEvent(new Event('input'));
+  $('query').focus();
+});
+$('share-open').addEventListener('click', () => openPostForm());
+$('messages-open').removeAttribute('aria-haspopup');
+$('messages-open').onclick = () => { location.hash = 'messages'; };
+$('messages-back').onclick = () => { location.hash = ''; };
+$('detail-back').addEventListener('click', () => {
+  if (history.state?.experienceFromFeed) {
+    history.back();
+  } else {
+    const home = new URL(location.href);
+    home.hash = '';
+    history.replaceState(null, '', home);
+    renderRoute();
+  }
+});
+window.addEventListener('popstate', renderRoute);
+window.addEventListener('hashchange', renderRoute);
+
+function notify(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2600);
+}
+function showCoverSelection() {
+  const file = $('share-cover-file').files[0];
+  const selection = $('share-cover-selected');
+  selection.hidden = !file;
+  selection.querySelector('span').textContent = file?.name || '';
+}
+$('share-cover-pick').onclick = () => $('share-cover-file').click();
+$('share-cover-file').onchange = showCoverSelection;
+$('share-cover-selected').querySelector('button').onclick = () => {
+  $('share-cover-file').value = '';
+  showCoverSelection();
+  $('share-cover-pick').focus();
+};
+
+let postDraft = null;
+let editingPost = null;
+function openPostForm(post = null) {
+  editingPost = post;
+  postDraft = null;
+  const form = $('share-form');
+  form.reset();
+  showCoverSelection();
+  $('share-error').hidden = true;
+  $('share-title').textContent = post ? '编辑经验' : '分享经验';
+  $('remove-cover').hidden = !post?.photo;
+  if (post) {
+    for (const field of ['title','industry','channel','topic']) form.elements[field].value = post[field];
+    form.elements.body.value = post.body.join('\n\n');
+  }
+  openSheet('share-sheet');
+}
+
+$('share-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const title = data.get('title').trim();
+  const body = data.get('body').trim();
+  const file = data.get('photo');
+  const error = $('share-error');
+  error.hidden = true;
+  if (!title || !body) {
+    error.textContent = '请填写标题和你的经验。';
+    error.hidden = false;
+    return;
+  }
+  const { industry, channel, topic } = Object.fromEntries(data);
+  let photo = data.get('remove-cover') ? '' : editingPost?.photo || '';
+  if (file.size) {
+    if (file.size > 2 * 1024 * 1024 || !['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) {
+      error.textContent = '请选择 2 MB 以内的 PNG、JPG、WebP 或 GIF 图片。';
+      error.hidden = false;
+      return;
+    }
+    try {
+      photo = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    } catch {
+      error.textContent = '无法读取封面图片，请重新选择。';
+      error.hidden = false;
+      return;
+    }
+  }
+  postDraft = {
+    id: 'preview-' + Date.now(), author: profile.name, likes: 0, saves: 0, day: Date.now(), color: '#e6edf9',
+    ...editingPost, title, body:[body], type:industry, industry, channel, topic, photo, height:156
+  };
+  const cover = photo ? postImage(postDraft) : create('div', 'detail-text-cover', title);
+  cover.classList.add('detail-cover');
+  const detail = create('article', 'detail-copy');
+  detail.append(create('h2','',title), create('p','detail-body',body),
+    create('p','detail-date','发布后展示日期 · ' + [industry, channel, topic].join(' · ')),
+    create('p','detail-note','经营经验仅供参考，请结合自己的店铺情况判断。'));
+  $('publish-error').hidden = true;
+  $('preview-content').replaceChildren(cover, detail);
+  $('share-sheet').close();
+  openSheet('preview-sheet');
+});
+$('preview-back').onclick = () => {
+  $('preview-sheet').close();
+  openSheet('share-sheet');
+};
+$('publish-experience').onclick = () => {
+  if (!postDraft) return;
+  const updated = [postDraft, ...sharedPosts.filter(post => post.id !== postDraft.id)];
+  try { localStorage.setItem('dianxiaoer-experience-posts', JSON.stringify(updated)); }
+  catch {
+    $('publish-error').textContent = '浏览器存储空间不足，请缩小封面图片后再试。'; $('publish-error').hidden = false;
+    return;
+  }
+  sharedPosts = updated;
+  $('preview-sheet').close();
+  if (editingPost) renderRoute();
+  else {
+    state.topic = '全部';
+    Object.assign(state, defaults);
+    $('topics').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topic === '全部')));
+    $('query').value = '';
+    $('query').dispatchEvent(new Event('input'));
+  }
+  notify(editingPost ? '已更新经验' : '已发布经验');
+  editingPost = postDraft = null;
+};
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+}
+$('phone').addEventListener('navigation-ready', () => {
+  setProfileNav(location.hash === '#mine' || Boolean(history.state?.fromMine));
+  for (const [id, name] of [['edit-profile', 'edit'], ['received-likes','heart'], ['received-saves','bookmark']]) {
+    const [viewBox, paths] = DEMO_ICONS[name];
+    $(id).insertAdjacentHTML('afterbegin', '<svg class="icon" aria-hidden="true" viewBox="' + viewBox + '">' + paths + '</svg>');
+  }
+});
+$('mine-head').addEventListener('click', event => {
+  const tab = event.target.closest('[data-mine]');
+  if (!tab) return;
+  mineTab = Number(tab.dataset.mine);
+  $('mine-query').value = '';
+  $('feed').scrollTop = 0;
+  render();
+});
+$('mine-query').addEventListener('input', render);
+$('mine-avatar').onclick = () => openSheet('avatar-sheet');
+$('edit-profile').onclick = () => {
+  const form = $('profile-edit-form');
+  form.elements.name.value = profile.name;
+  form.elements.signature.value = profile.signature;
+  openSheet('profile-sheet');
+};
+$('profile-edit-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  if (!data.get('name').trim()) return;
+  profile.name = data.get('name').trim();
+  profile.signature = data.get('signature').trim();
+  save('dianxiaoer-contest-profile', profile);
+  refreshProfile();
+  $('profile-sheet').close();
+});
+$('avatar-sheet').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const image = await createImageBitmap(file);
+    const size = Math.min(image.width, image.height);
+    const canvas = create('canvas');
+    canvas.width = canvas.height = 160;
+    canvas.getContext('2d').drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 0, 0, 160, 160);
+    image.close();
+    profile.photo = canvas.toDataURL('image/jpeg', .85);
+    save('dianxiaoer-contest-profile', profile);
+    refreshProfile();
+    $('avatar-sheet').close();
+  } catch { notify('无法读取这张图片，请选择另一张。'); }
+  event.target.value = '';
+});
+renderRoute();
+</script>
+</body>
+</html>
