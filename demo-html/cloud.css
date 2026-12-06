@@ -1,0 +1,21 @@
+
+.cloud-feature { box-sizing:border-box; width:min(calc(100vw - 40px),342px); padding:0; border:1px solid #dbe6f3; border-radius:16px; background:white; color:#1b2c46; box-shadow:0 18px 45px #29496d26; font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif; }
+.cloud-feature::backdrop { background:#384f9838; }
+.cloud-feature form { box-sizing:border-box; position:relative; display:grid; gap:12px; padding:20px; }
+.cloud-feature h2 { margin:0; padding-right:24px; font-weight:650; font-size:18px; line-height:26px; }
+.cloud-feature p { margin:0; color:#536c8f; }
+.cloud-feature button { position:absolute; inset:12px 12px auto auto; width:34px; height:34px; padding:0; border:0; background:transparent; color:#456489; font-size:22px; cursor:pointer; }
+.cloud-feature a { justify-self:end; padding:8px 14px; border-radius:9px; background:#3271d1; color:#fff; text-decoration:none; }
+.cloud-feature small { color:#66758b; }
+
+/* Hide the scrollbar while keeping all native scrolling behavior. */
+* { scrollbar-width:none !important; }
+*::-webkit-scrollbar { display:none; }
+
+.sheet-shop { margin:14px 0 12px; color:#5b6f8b; font:400 13px/20px var(--font); }
+.file-guide { border:1px solid #d4e2f6; border-radius:12px; padding:12px; font-size:13px; line-height:20px; font-weight:400; }
+.file-guide p { color:#66758b; margin-bottom:7px; }
+.file-guide p:last-child { margin-bottom:0; }
+.file-trigger { width:100%; min-height:36px; margin-top:12px; border:1px dashed #a9c9f1; border-radius:8px; background:#e6effb; color:#2f64a9; font-size:13px; line-height:20px; font-weight:400; }
+
+dialog [autofocus][tabindex="-1"]:focus { outline:none; }
